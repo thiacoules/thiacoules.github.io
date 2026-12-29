@@ -384,10 +384,54 @@
             z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
             transition: opacity 1.2s ease, transform 1.2s ease; overflow: hidden;
         }
+        #preloader::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 50%, rgba(212,175,55,0.07), transparent 28%),
+                linear-gradient(115deg, transparent 49.85%, rgba(255,255,255,0.07) 50%, transparent 50.15%);
+            opacity: 0.9;
+        }
+        #introSpaceCanvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.9;
+        }
+        .preloader-frame {
+            position: absolute;
+            inset: 18px;
+            border: 1px solid rgba(212,175,55,0.16);
+            pointer-events: none;
+        }
+        .preloader-frame::before,
+        .preloader-frame::after {
+            content: "";
+            position: absolute;
+            width: 74px;
+            height: 74px;
+            border-color: rgba(212,175,55,0.55);
+        }
+        .preloader-frame::before {
+            top: -1px;
+            left: -1px;
+            border-top: 2px solid;
+            border-left: 2px solid;
+        }
+        .preloader-frame::after {
+            right: -1px;
+            bottom: -1px;
+            border-right: 2px solid;
+            border-bottom: 2px solid;
+        }
 
         .preloader-graphics {
             display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 80px;
             width: 100%; max-width: 900px;
+            position: relative;
+            z-index: 2;
         }
 
         /* SVG Record */
@@ -409,11 +453,70 @@
             box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
             background: #000;
         }
+        .intro-orbit {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border: 1px solid rgba(212,175,55,0.12);
+            border-radius: 50%;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%) rotate(-16deg);
+            z-index: 1;
+            animation: orbitFocus 5.8s cubic-bezier(.2,.7,.2,1) both;
+        }
+        .intro-orbit::before,
+        .intro-orbit::after {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(212,175,55,0.16);
+        }
+        .intro-orbit::before { inset: 38px; }
+        .intro-orbit::after { inset: 82px; }
+        .intro-craft {
+            position: absolute;
+            left: 50%;
+            top: -20px;
+            font-size: 2.5rem;
+            filter: drop-shadow(0 0 14px rgba(212,175,55,0.9));
+            transform: translateX(-50%) rotate(42deg);
+            animation: craftOrbit 5.8s linear both;
+        }
+        @keyframes orbitFocus {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(1.55) rotate(-16deg); }
+            20% { opacity: 1; }
+            100% { opacity: 0.75; transform: translate(-50%, -50%) scale(0.9) rotate(-16deg); }
+        }
+        @keyframes craftOrbit {
+            0% { left: 50%; top: -20px; transform: translateX(-50%) rotate(42deg) scale(0.7); }
+            25% { left: 92%; top: 38%; transform: translateX(-50%) rotate(132deg) scale(1); }
+            55% { left: 55%; top: 96%; transform: translateX(-50%) rotate(222deg) scale(1.12); }
+            82% { left: 8%; top: 55%; transform: translateX(-50%) rotate(312deg) scale(0.9); }
+            100% { left: 50%; top: -20px; transform: translateX(-50%) rotate(402deg) scale(0.7); }
+        }
 
         /* Terminal Decoder */
-        .decoder-box { font-family: monospace; color: #00d4ff; font-size: 1rem; line-height: 2; text-align: center;}
+        .decoder-box { font-family: monospace; color: #00d4ff; font-size: 1rem; line-height: 2; text-align: center; position: relative; z-index: 3;}
         .dec-line { margin: 5px 0; letter-spacing: 1px; }
         .highlight-text { color: #fff; text-shadow: 0 0 8px rgba(255,255,255,0.6); }
+        .intro-progress {
+            position: relative;
+            z-index: 3;
+            width: min(480px, calc(100vw - 48px));
+            height: 2px;
+            background: rgba(255,255,255,0.12);
+            overflow: hidden;
+        }
+        .intro-progress span {
+            display: block;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(90deg, #00d4ff, #d4af37, #fff);
+            box-shadow: 0 0 16px #00d4ff;
+            animation: introLoad 5.8s cubic-bezier(.2,.7,.2,1) forwards;
+        }
+        @keyframes introLoad { to { width: 100%; } }
 
         /* Holographic Card Glow */
         .card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
@@ -514,6 +617,8 @@
             .voyager-svg { width: 180px; height: 180px; }
             #areciboCanvas { height: 180px; }
             .decoder-box { font-size: 0.8rem; width: 300px; }
+            .intro-orbit { width: 270px; height: 270px; }
+            .intro-craft { font-size: 1.8rem; }
             .cursor-dot, .cursor-outline { display: none; }
         }
 
@@ -534,6 +639,11 @@
 <body class="theme-home">
     
     <div id="preloader">
+        <canvas id="introSpaceCanvas" aria-hidden="true"></canvas>
+        <div class="preloader-frame" aria-hidden="true"></div>
+        <div class="intro-orbit" aria-hidden="true">
+            <div class="intro-craft">🚀</div>
+        </div>
         <div class="preloader-graphics">
             <svg viewBox="0 0 300 300" class="voyager-svg">
                 <g class="v-groove-spin">
@@ -572,6 +682,7 @@
             <div class="dec-line" id="dec-3"></div>
             <div class="dec-line highlight-text" id="dec-4" style="margin-top:20px;"></div>
         </div>
+        <div class="intro-progress" aria-label="Loading portfolio"><span></span></div>
         <button type="button" class="preloader-skip" onclick="dismissPreloader()">Skip intro</button>
     </div>
 
@@ -1156,6 +1267,47 @@
                 section.setAttribute('role', 'tabpanel');
                 section.setAttribute('tabindex', '-1');
             });
+
+            const introCanvas = document.getElementById('introSpaceCanvas');
+            if (introCanvas) {
+                const introCtx = introCanvas.getContext('2d');
+                let stars = [];
+
+                function resizeIntroSpace() {
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                    introCanvas.width = Math.floor(window.innerWidth * dpr);
+                    introCanvas.height = Math.floor(window.innerHeight * dpr);
+                    introCanvas.style.width = window.innerWidth + 'px';
+                    introCanvas.style.height = window.innerHeight + 'px';
+                    introCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                    stars = Array.from({ length: Math.min(180, Math.floor(window.innerWidth / 7)) }, () => ({
+                        x: Math.random() * window.innerWidth,
+                        y: Math.random() * window.innerHeight,
+                        r: Math.random() * 1.2 + 0.15,
+                        a: Math.random() * 0.7 + 0.2,
+                        z: Math.random() * 0.8 + 0.2
+                    }));
+                }
+
+                function drawIntroSpace() {
+                    introCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+                    for (const star of stars) {
+                        star.y += star.z * 0.16;
+                        if (star.y > window.innerHeight) star.y = 0;
+                        introCtx.beginPath();
+                        introCtx.fillStyle = `rgba(255,255,255,${star.a})`;
+                        introCtx.arc(star.x, star.y, star.r, 0, Math.PI * 2);
+                        introCtx.fill();
+                    }
+                    if (document.getElementById('preloader')?.style.display !== 'none') {
+                        requestAnimationFrame(drawIntroSpace);
+                    }
+                }
+
+                resizeIntroSpace();
+                window.addEventListener('resize', resizeIntroSpace);
+                drawIntroSpace();
+            }
             document.querySelectorAll('.tab-hero').forEach(image => {
                 image.setAttribute('loading', 'lazy');
             });
@@ -1188,8 +1340,7 @@
                 switchTab(initialTab);
             }
 
-            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-                sessionStorage.getItem('portfolioIntroSeen') === 'true') {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 dismissPreloader();
                 const subtitle = document.getElementById('tw-text');
                 if (subtitle) subtitle.textContent = "Physicist | Biomedical Tech | Strategist";
@@ -1272,7 +1423,7 @@
                     setTimeout(() => preloader.style.display = 'none', 400);
                 }
                 sessionStorage.setItem('portfolioIntroSeen', 'true');
-            }, 4200);
+            }, 5800);
 
             // 4. Start the Main Portfolio Typewriter
             setTimeout(() => {
@@ -1284,7 +1435,7 @@
                     typeIndex++;
                     if(typeIndex >= textToType.length) clearInterval(typeInterval);
                 }, 45); 
-            }, 4600);
+            }, 6200);
         });
 
         // 5. Custom Radar Cursor
@@ -1313,6 +1464,11 @@
                 }
             }
             if (event.key === 'Escape') {
+                const preloader = document.getElementById('preloader');
+                if (preloader && preloader.style.display !== 'none') {
+                    dismissPreloader();
+                    return;
+                }
                 const activeTab = document.querySelector('.tab-content.active');
                 if (!activeTab) return;
                 const openSubsection = activeTab.querySelector('.sub-section.active-sub');
