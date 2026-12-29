@@ -47,6 +47,27 @@
         html { scroll-behavior: smooth; }
         button, a, [role="button"] { cursor: pointer; }
         button { font-family: inherit; }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background:
+                linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+            background-size: 48px 48px;
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent 85%);
+        }
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background: radial-gradient(circle at 72% 28%, rgba(255,255,255,0.08), transparent 20%);
+            opacity: 0.7;
+        }
         :focus-visible {
             outline: 2px solid var(--accent);
             outline-offset: 4px;
@@ -92,6 +113,23 @@
         .nav-btn.active { border-left: 3px solid var(--accent); }
 
         .main-stage { flex: 1; position: relative; overflow: hidden; }
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            width: calc(100% - var(--sidebar-width));
+            height: 2px;
+            z-index: 120;
+            background: transparent;
+        }
+        .scroll-progress span {
+            display: block;
+            width: 0;
+            height: 100%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+            transition: width 0.12s linear, background 0.3s;
+        }
         .tab-content {
             position: absolute; top: 0; left: 0; width: 100%; height: 100%; padding: 40px 60px;
             opacity: 0; pointer-events: none; transform: translateY(20px); transition: 0.5s ease; overflow-y: auto;
@@ -173,6 +211,171 @@
         .aristocrat-card::before { content: ''; position: absolute; top: 10px; left: 10px; right: 10px; bottom: 10px; border: 1px solid rgba(212, 175, 55, 0.3); }
         .aristocrat-title { font-family: var(--font-aristocrat); font-size: 2rem; color: #fff; margin-bottom: 30px; letter-spacing: 2px; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .hero-shell {
+            width: min(1120px, 100%);
+            min-height: calc(100vh - 80px);
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+            align-items: center;
+            gap: 48px;
+        }
+        .hero-kicker {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            color: var(--accent);
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+        }
+        .hero-kicker::before {
+            content: "";
+            width: 44px;
+            height: 1px;
+            background: var(--accent);
+        }
+        .hero-name {
+            max-width: 800px;
+            font-size: clamp(3.7rem, 7vw, 7.2rem) !important;
+            letter-spacing: -0.055em;
+            line-height: 0.88;
+            text-wrap: balance;
+        }
+        .hero-name span {
+            display: block;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.72);
+            text-shadow: none;
+        }
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 32px;
+        }
+        .hero-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 48px;
+            padding: 0 18px;
+            border: 1px solid rgba(255,255,255,0.16);
+            border-radius: 999px;
+            background: rgba(8,8,12,0.72);
+            color: #fff;
+            text-decoration: none;
+            backdrop-filter: blur(12px);
+            transition: 0.25s ease;
+        }
+        .hero-action.primary {
+            border-color: var(--accent);
+            background: var(--accent);
+            color: #050505;
+            font-weight: 700;
+        }
+        .hero-action:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+        }
+        .hero-panel {
+            position: relative;
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            background: rgba(5,5,8,0.64);
+            backdrop-filter: blur(18px);
+            overflow: hidden;
+        }
+        .hero-panel::after {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            right: -140px;
+            bottom: -140px;
+            border-radius: 50%;
+            background: var(--accent);
+            filter: blur(70px);
+            opacity: 0.12;
+        }
+        .hero-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--glass-border);
+            color: #aaa;
+            font-family: monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .live-dot {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #78f6ad;
+        }
+        .live-dot::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #78f6ad;
+            box-shadow: 0 0 12px #78f6ad;
+        }
+        .hero-metrics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .hero-metric {
+            min-height: 126px;
+            padding: 22px 20px;
+            border-right: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+        .hero-metric:nth-child(2n) { border-right: 0; }
+        .hero-metric:nth-last-child(-n+2) { border-bottom: 0; }
+        .hero-metric strong {
+            display: block;
+            margin-bottom: 8px;
+            color: #fff;
+            font-family: var(--font-aristocrat);
+            font-size: 1.55rem;
+        }
+        .hero-metric span {
+            color: #999;
+            font-size: 0.72rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        .section-heading h2 { margin: 0; }
+        .section-index {
+            color: rgba(255,255,255,0.26);
+            font-family: var(--font-aristocrat);
+            font-size: 0.75rem;
+            letter-spacing: 0.22em;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
 
         /* --- THE ULTIMATE DUAL PRELOADER CSS --- */
         #preloader { 
@@ -280,6 +483,24 @@
             .nav-btn.active { border-left: 0; border-top-color: var(--accent); }
             .main-stage { width: 100%; height: calc(100dvh - 64px); padding-bottom: 64px; }
             .tab-content { padding: 24px 18px 40px; }
+            .scroll-progress {
+                left: 0;
+                width: 100%;
+                bottom: 64px;
+                top: auto;
+            }
+            .hero-shell {
+                min-height: calc(100dvh - 128px);
+                grid-template-columns: 1fr;
+                align-content: center;
+                gap: 24px;
+            }
+            .hero-name { font-size: clamp(3rem, 16vw, 4.5rem) !important; }
+            .hero-panel { max-height: 260px; }
+            .hero-metric { min-height: 92px; padding: 16px; }
+            .hero-metric strong { font-size: 1.25rem; }
+            .hero-actions { margin-top: 22px; }
+            .section-heading { align-items: flex-start; }
             .split-menu { height: auto; min-height: calc(100dvh - 140px); align-content: center; padding-bottom: 20px; }
             .split-card { width: 100%; max-width: none; height: 150px; }
             .grid { grid-template-columns: 1fr; }
@@ -357,6 +578,7 @@
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
     <div class="overlay"></div>
+    <div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
     
     <nav class="sidebar" aria-label="Portfolio sections">
         <div class="brand" onclick="switchTab('home')">JT.</div>
@@ -371,17 +593,53 @@
 
     <main class="main-stage">
         <section id="home" class="tab-content active">
-            <div style="margin-top: 10vh;">
-                <h1 style="font-size: 4rem;">John Thiacoules</h1>
-                <div class="typewriter-container">
-                    <span id="tw-text"></span><span class="permanent-cursor"></span>
+            <div class="hero-shell">
+                <div class="hero-copy reveal visible">
+                    <div class="hero-kicker">Athens, Greece · Open to work</div>
+                    <h1 class="hero-name">John <span>Thiacoules</span></h1>
+                    <div class="typewriter-container" aria-label="Physicist, biomedical technologist, and strategist">
+                        <span id="tw-text"></span><span class="permanent-cursor" aria-hidden="true"></span>
+                    </div>
+                    <div class="hero-actions">
+                        <button type="button" class="hero-action primary" onclick="switchTab('science')">
+                            Explore portfolio <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                        </button>
+                        <a class="hero-action" href="mailto:thiacoules@gmail.com">
+                            <i class="fas fa-envelope" aria-hidden="true"></i> Get in touch
+                        </a>
+                    </div>
                 </div>
-                <div class="crt-flicker" style="border: 1px solid var(--color-science); background: rgba(0,0,0,0.7); padding: 20px; max-width: 300px; margin-top: 40px; font-family: monospace;">
-                    <div style="color: var(--color-science); margin-bottom: 10px;">SIMULATED TELEMETRY <span style="animation: blink 1s infinite;">●</span></div>
-                    <div style="display:flex; justify-content:space-between;"><span>ALTITUDE:</span> <span id="tel-alt">408.2 km</span></div>
-                    <div style="display:flex; justify-content:space-between;"><span>VELOCITY:</span> <span id="tel-vel">7.66 km/s</span></div>
-                    <div style="display:flex; justify-content:space-between;"><span>STATUS:</span> <span>OPEN_TO_WORK</span></div>
-                </div>
+
+                <aside class="hero-panel reveal visible" aria-label="Portfolio overview">
+                    <div class="hero-panel-header">
+                        <span>Portfolio overview</span>
+                        <span class="live-dot">Active</span>
+                    </div>
+                    <div class="hero-metrics">
+                        <div class="hero-metric">
+                            <strong>Physics</strong>
+                            <span>Astrophysics</span>
+                        </div>
+                        <div class="hero-metric">
+                            <strong>Biomed</strong>
+                            <span>Technology</span>
+                        </div>
+                        <div class="hero-metric">
+                            <strong>Strategy</strong>
+                            <span>Finance + IR</span>
+                        </div>
+                        <div class="hero-metric">
+                            <strong>STEM</strong>
+                            <span>Education</span>
+                        </div>
+                    </div>
+                    <div class="crt-flicker" style="margin:16px 20px 20px; border:1px solid rgba(0,212,255,0.55); background:rgba(0,0,0,0.48); padding:14px; font-family:monospace; font-size:0.78rem;">
+                        <div style="color:var(--color-science); margin-bottom:8px;">SIMULATED TELEMETRY <span style="animation:blink 1s infinite;">●</span></div>
+                        <div style="display:flex;justify-content:space-between;"><span>ALTITUDE:</span><span id="tel-alt">408.2 km</span></div>
+                        <div style="display:flex;justify-content:space-between;"><span>VELOCITY:</span><span id="tel-vel">7.66 km/s</span></div>
+                        <div style="display:flex;justify-content:space-between;"><span>STATUS:</span><span>OPEN_TO_WORK</span></div>
+                    </div>
+                </aside>
             </div>
         </section>
 
@@ -906,6 +1164,24 @@
                 card.setAttribute('tabindex', '0');
             });
 
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.addEventListener('scroll', () => {
+                    if (!section.classList.contains('active')) return;
+                    const progress = section.scrollTop / Math.max(1, section.scrollHeight - section.clientHeight);
+                    const bar = document.getElementById('scroll-progress');
+                    if (bar) bar.style.width = `${Math.max(0, Math.min(1, progress)) * 100}%`;
+                });
+            });
+
+            const revealObserver = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.12 });
+            document.querySelectorAll('.reveal:not(.visible), .card').forEach(element => {
+                if (!element.classList.contains('visible')) revealObserver.observe(element);
+            });
+
             const validTabs = ['home', 'science', 'finance', 'athlete', 'pedagogy', 'dossier', 'contact'];
             const initialTab = location.hash.slice(1);
             if (validTabs.includes(initialTab)) {
@@ -1031,9 +1307,9 @@
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Enter' || event.key === ' ') {
                 const card = event.target.closest('.split-card');
-                if (card && card.onclick) {
+                if (card) {
                     event.preventDefault();
-                    card.onclick();
+                    card.click();
                 }
             }
             if (event.key === 'Escape') {
