@@ -1020,6 +1020,16 @@
 
         <section id="dossier" class="tab-content">
             <div id="dossier-menu" class="split-menu">
+                <div class="split-card" onclick="showSub('dossier', 'all')">
+                    <i class="fas fa-layer-group split-icon"></i>
+                    <div class="split-title">ALL</div>
+                    <span class="split-desc">Complete Archive</span>
+                </div>
+                <div class="split-card" onclick="showSub('dossier', 'education')">
+                    <i class="fas fa-university split-icon"></i>
+                    <div class="split-title">EDUCATION</div>
+                    <span class="split-desc">Degrees & Academic Training</span>
+                </div>
                 <div class="split-card" onclick="showSub('dossier', 'dl')">
                     <i class="fas fa-file-download split-icon"></i>
                     <div class="split-title">DOWNLOADS</div>
@@ -1049,6 +1059,27 @@
                     <i class="fas fa-project-diagram split-icon"></i>
                     <div class="split-title">PROJECTS</div>
                     <span class="split-desc">Detailed Case Studies</span>
+                </div>
+                <div class="split-card" onclick="showSub('dossier', 'org')">
+                    <i class="fas fa-users split-icon"></i>
+                    <div class="split-title">ORGANIZATIONS</div>
+                    <span class="split-desc">Associations & Affiliations</span>
+                </div>
+            </div>
+
+            <div id="dossier-all" class="sub-section">
+                <button class="back-btn" onclick="resetSub('dossier')"><i class="fas fa-arrow-left"></i> Return to Dossier</button>
+                <h2>Complete Archive</h2>
+                <div class="grid" id="dossier-all-grid"></div>
+            </div>
+
+            <div id="dossier-education" class="sub-section">
+                <button class="back-btn" onclick="resetSub('dossier')"><i class="fas fa-arrow-left"></i> Return to Dossier</button>
+                <h2>Education</h2>
+                <div class="grid" id="dossier-education-grid">
+                    <article class="card show"><span class="card-meta">2021 - 2026</span><h3>University of Thessaly</h3><p><strong>Bachelor of Science · Physics</strong></p><p>Major: Astrophysics and Theoretical Physics</p></article>
+                    <article class="card show"><span class="card-meta">2025 - 2027</span><h3>SAEK AKMI</h3><p><strong>Associate of Science · Biomedical Technology/Technician</strong></p></article>
+                    <article class="card show"><span class="card-meta">2021 - 2024</span><h3>University of Thessaly</h3><p><strong>Diploma of Education · Physics Teacher Education</strong></p></article>
                 </div>
             </div>
 
@@ -1201,6 +1232,17 @@
                     </article>
                 </div>
             </div>
+
+            <div id="dossier-org" class="sub-section">
+                <button class="back-btn" onclick="resetSub('dossier')"><i class="fas fa-arrow-left"></i> Return to Dossier</button>
+                <h2>Organizations & Affiliations</h2>
+                <div class="grid" id="dossier-org-grid">
+                    <article class="card show"><span class="card-meta">FEB 2026 - PRESENT</span><h3>Youth Initiative Greece</h3><p><strong>Junior Associate</strong></p></article>
+                    <article class="card show"><span class="card-meta">JAN 2023 - PRESENT</span><h3>Space Generation Advisory Council</h3><p><strong>Member</strong></p></article>
+                    <article class="card show"><span class="card-meta">OCT 2025 - MAR 2026</span><h3>Mercury Negotiation Academy</h3><p><strong>Junior Negotiations Associate</strong></p></article>
+                    <article class="card show"><span class="card-meta">ALUMNI</span><h3>McKinsey Forward Academy</h3><p><strong>Alumni</strong></p></article>
+                </div>
+            </div>
         </section>
 
         <section id="contact" class="tab-content">
@@ -1254,6 +1296,34 @@
         function showSub(parent, sub) {
             document.getElementById(parent + '-menu').style.display = 'none';
             document.getElementById(parent + '-' + sub).classList.add('active-sub');
+            if (parent === 'dossier' && sub === 'all') populateDossierAll();
+        }
+
+        function populateDossierAll() {
+            const target = document.getElementById('dossier-all-grid');
+            if (!target || target.dataset.populated === 'true') return;
+
+            const sources = [
+                'dossier-education-grid',
+                'dossier-cert',
+                'dossier-proj',
+                'dossier-abs',
+                'dossier-org-grid'
+            ];
+
+            sources.forEach(sourceId => {
+                const source = document.getElementById(sourceId);
+                if (!source) return;
+                const cards = source.classList.contains('grid')
+                    ? source.querySelectorAll(':scope > .card')
+                    : source.querySelectorAll('.grid > .card');
+                cards.forEach(card => {
+                    const clone = card.cloneNode(true);
+                    clone.classList.add('show');
+                    target.appendChild(clone);
+                });
+            });
+            target.dataset.populated = 'true';
         }
 
         function resetSub(parent) {
@@ -1412,6 +1482,18 @@
             document.querySelectorAll('.split-card').forEach(card => {
                 card.setAttribute('role', 'button');
                 card.setAttribute('tabindex', '0');
+            });
+
+            ['astro-grid', 'bio-grid', 'fin-grid', 'ir-grid', 'athlete-grid', 'ped-grid'].forEach(gridId => {
+                const grid = document.getElementById(gridId);
+                if (!grid) return;
+                grid.querySelectorAll('.card').forEach(card => card.classList.remove('show'));
+                const filterContainer = grid.parentElement.querySelector('.filter-container');
+                if (filterContainer) {
+                    filterContainer.querySelectorAll('.filter-btn').forEach(button => {
+                        button.classList.remove('active-filter');
+                    });
+                }
             });
 
             document.querySelectorAll('.tab-content').forEach(section => {
