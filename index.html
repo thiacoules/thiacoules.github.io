@@ -953,6 +953,16 @@
 
         <section id="dossier" class="tab-content">
             <div id="dossier-menu" class="split-menu">
+                <div class="split-card" onclick="showSub('dossier', 'experience')">
+                    <i class="fas fa-briefcase split-icon"></i>
+                    <div class="split-title">EXPERIENCE</div>
+                    <span class="split-desc">Professional Timeline</span>
+                </div>
+                <div class="split-card" onclick="showSub('dossier', 'education')">
+                    <i class="fas fa-university split-icon"></i>
+                    <div class="split-title">EDUCATION</div>
+                    <span class="split-desc">Degrees & Academic Training</span>
+                </div>
                 <div class="split-card" onclick="showSub('dossier', 'dl')">
                     <i class="fas fa-file-download split-icon"></i>
                     <div class="split-title">DOWNLOADS</div>
@@ -982,6 +992,119 @@
                     <i class="fas fa-project-diagram split-icon"></i>
                     <div class="split-title">PROJECTS</div>
                     <span class="split-desc">Detailed Case Studies</span>
+                </div>
+                <div class="split-card" onclick="showSub('dossier', 'org')">
+                    <i class="fas fa-users split-icon"></i>
+                    <div class="split-title">ORGANIZATIONS</div>
+                    <span class="split-desc">Associations & Alumni</span>
+                </div>
+            </div>
+
+            <div id="dossier-experience" class="sub-section">
+                <button class="back-btn" onclick="resetSub('dossier')"><i class="fas fa-arrow-left"></i> Return to Dossier</button>
+                <h2>Professional Experience</h2>
+                <div class="grid">
+                    <article class="card show">
+                        <span class="card-meta">NOV 2026 - PRESENT · 2 MOS // FULL-TIME · 4 MOS</span>
+                        <h3>Hellenic Army</h3>
+                        <p><strong>Personnel & Administration Specialist (S-1)</strong></p>
+                        <p>Avlonas, Attiki, Greece · On-site</p>
+                        <p>Detailed from the 29th Armored Battalion to support S-1 personnel and conscription operations. Manage personnel records, conscription documentation, and administrative workflows in a high-trust environment; coordinate reporting, compliance, and cross-unit support under strict confidentiality protocols.</p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">SEP 2026 - PRESENT · 4 MOS // MANDATORY SERVICE</span>
+                        <h3>Hellenic Army</h3>
+                        <p><strong>Armor Crewman / Tank Gunner · Private</strong></p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">SEP 2024 - JUN 2026 · 1 YEAR 10 MOS</span>
+                        <h3>Independent STEM Mentor</h3>
+                        <p><strong>Freelance</strong> · Greece · On-site</p>
+                        <p>Dedicated to the transfer of scientific knowledge and the cultivation of intellectual discipline through high-level mentorship in Physics and Life Sciences, fostering excellence and systemic thinking.</p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">JAN 2024 - SEP 2025 · 1 YEAR 9 MOS // FULL-TIME</span>
+                        <h3>National Technical University of Athens</h3>
+                        <p><strong>Researcher · Astrobiology & Extreme Environments</strong></p>
+                        <p>Athens Metropolitan Area · Hybrid</p>
+                        <p>Pioneered astrobiology experiments on biosignatures in simulated Martian and Lunar environments, with a focus on human resilience against UV, X-ray, and high-energy radiation.</p>
+                        <p>Architected AI-assisted Python frameworks for environmental logging and predictive modeling for extraterrestrial life detection.</p>
+                        <p>Collaborated with Professor Chatzitheodoridis on lunar dust effects for future deep-space mission safety.</p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">MAY 2025 - AUG 2025 · 4 MOS // FULL-TIME</span>
+                        <h3>Andrikopoulos Law Firm</h3>
+                        <p><strong>Back Office Associate</strong> · Athens Metropolitan Area · On-site</p>
+                        <p>Managed critical operations and data flow in a high-stakes legal environment, ensuring compliance and regulatory standards while handling sensitive institutional assets and client data with discretion.</p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">MAR 2022 - DEC 2024 · 2 YEARS 10 MOS // PART-TIME</span>
+                        <h3>Beyond Orbit</h3>
+                        <p><strong>Senior Staff Scientist</strong> · Athens Metropolitan Area · Hybrid</p>
+                        <p>Orchestrated the Hellenic Rovers scientific analysis vertical and secured 1st Prize in Science at the European Rover Challenge.</p>
+                        <p>Directed Martian terrain geology research, sample collection, and precision navigation under extreme mission constraints.</p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">JUN 2023 - JUL 2023 · 2 MOS // PART-TIME</span>
+                        <h3>METRO AEBE</h3>
+                        <p><strong>Cashier & Sales Associate</strong> · Schimatari, Central Greece · On-site</p>
+                        <p>Built foundational experience in fiscal governance and high-volume financial accuracy.</p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">CURRENT ROLE // ASTRO BEAM PROJECT TEAM</span>
+                        <h3>Scientific Position · Radio Astronomy</h3>
+                        <p>Contribute scientific work to radio astronomy research within the Astro Beam Project Team.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div id="dossier-education" class="sub-section">
+                <button class="back-btn" onclick="resetSub('dossier')"><i class="fas fa-arrow-left"></i> Return to Dossier</button>
+                <h2>Education</h2>
+                <div class="grid">
+                    <article class="card show">
+                        <span class="card-meta">2021 - 2026</span>
+                        <h3>University of Thessaly</h3>
+                        <p><strong>Bachelor of Science · Physics</strong></p>
+                        <p>Major: Astrophysics and Theoretical Physics</p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">2025 - 2027</span>
+                        <h3>SAEK AKMI</h3>
+                        <p><strong>Associate of Science · Biomedical Technology/Technician</strong></p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">2021 - 2024</span>
+                        <h3>University of Thessaly</h3>
+                        <p><strong>Diploma of Education · Physics Teacher Education</strong></p>
+                    </article>
+                </div>
+            </div>
+
+            <div id="dossier-org" class="sub-section">
+                <button class="back-btn" onclick="resetSub('dossier')"><i class="fas fa-arrow-left"></i> Return to Dossier</button>
+                <h2>Organizations & Affiliations</h2>
+                <div class="grid">
+                    <article class="card show">
+                        <span class="card-meta">FEB 2026 - PRESENT</span>
+                        <h3>Youth Initiative Greece</h3>
+                        <p><strong>Junior Associate</strong></p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">JAN 2023 - PRESENT</span>
+                        <h3>Space Generation Advisory Council</h3>
+                        <p><strong>Member</strong></p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">OCT 2025 - MAR 2026</span>
+                        <h3>Mercury Negotiation Academy</h3>
+                        <p><strong>Junior Negotiations Associate</strong></p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">ALUMNI</span>
+                        <h3>McKinsey Forward Academy</h3>
+                        <p><strong>Alumni</strong></p>
+                    </article>
                 </div>
             </div>
 
@@ -1069,14 +1192,22 @@
                 <button class="back-btn" onclick="resetSub('dossier')"><i class="fas fa-arrow-left"></i> Return to Dossier</button>
                 <h2>Certifications</h2>
                 <div class="grid">
-                     <div class="card show">
-                        <li>► EU Negotiation Simulation 2025</li>
-                        <li><a href="#" style="color:#ccc; text-decoration:none; transition:0.3s;" onmouseover="this.style.color='#9b59b6'" onmouseout="this.style.color='#ccc'"> EU Negotiation Simulation 2025 <i class="fas fa-external-link-alt" style="font-size:0.7rem;"></i></a></li>
-                    </div>
-                    <div class="card show">
-                        <h3>AI for Natural Sciences</h3>
-                        <p>Issued by NCSR "Demokritos".</p>
-                    </div>
+                    <div class="card show"><span class="card-meta">APR 2026 · EXPIRES APR 2028</span><h3>IBM SkillsBuild Faculty</h3><p>IBM</p></div>
+                    <div class="card show"><span class="card-meta">MAR 2026</span><h3>Certificate of Competence in Professional Round 2026</h3><p>Athens Negotiations Tournament · Athens University of Economics and Business</p></div>
+                    <div class="card show"><span class="card-meta">NOV 2025</span><h3>EU Negotiation Simulation 2025</h3><p>Athens University of Economics and Business</p></div>
+                    <div class="card show"><span class="card-meta">JUL 2024</span><h3>Artificial Intelligence for Natural Sciences</h3><p>NCSR "Demokritos"</p></div>
+                    <div class="card show"><span class="card-meta">JUL 2017</span><h3>NOCN Level 3 Certificate in ESOL International (C2)</h3><p>NOCN Group</p></div>
+                    <div class="card show"><span class="card-meta">JUL 2021</span><h3>Quantum Computing and Programming (Bronze Level)</h3><p>QWorld</p></div>
+                    <div class="card show"><span class="card-meta">JUL 2021</span><h3>Gold-Medal Certification</h3><p>International Astronomy and Astrophysics Competition</p></div>
+                    <div class="card show"><span class="card-meta">JUL 2021</span><h3>Introduction to Cybersecurity</h3><p>Cisco</p></div>
+                    <div class="card show"><span class="card-meta">JUL 2021</span><h3>Cybersecurity Essentials</h3><p>Cisco</p></div>
+                    <div class="card show"><span class="card-meta">MAR 2022</span><h3>PLANCKS · Hellenic Preliminary 2022</h3><p>Aristotle University of Thessaloniki (AUTH)</p></div>
+                    <div class="card show"><span class="card-meta">JUL 2022</span><h3>The Fundamentals of Digital Marketing</h3><p>Google Digital Garage</p></div>
+                    <div class="card show"><span class="card-meta">JAN 2023</span><h3>Certificate on LinkedIn Usage</h3><p>National and Kapodistrian University of Athens</p></div>
+                    <div class="card show"><span class="card-meta">MAR 2023</span><h3>Do Tech Academy</h3><p>Greek Women Do Tech</p></div>
+                    <div class="card show"><span class="card-meta">DEC 2022</span><h3>Customer Engineering</h3><p>Microsoft</p></div>
+                    <div class="card show"><span class="card-meta">MAR 2023</span><h3>Clinical Trials</h3><p>Aristotle University of Thessaloniki (AUTH)</p></div>
+                    <div class="card show"><span class="card-meta">AUG 2022</span><h3>CubeSat Summer School</h3><p>European Space Agency</p></div>
                 </div>
             </div>
 
@@ -1089,10 +1220,23 @@
                 <button class="back-btn" onclick="resetSub('dossier')"><i class="fas fa-arrow-left"></i> Return to Dossier</button>
                 <h2>Abstracts & Papers</h2>
                 <div class="grid">
-                     <div class="card show">
-                        <h3>Thesis Abstract</h3>
-                        <p>"Investigation of Biosignatures in Mimic Soils and Lunar Dust after exposure to High-Energy Radiation."</p>
-                    </div>
+                    <article class="card show">
+                        <span class="card-meta">ASSOCIATION FOR INTERNATIONAL & EUROPEAN AFFAIRS · ΟΔΕΘ · JUL 14, 2026</span>
+                        <h3>Strategic Foresight 2045</h3>
+                        <p>Η Αποτροπή ενός «Διαστημικού Περλ Χάρμπορ» και η αναδιαμόρφωση της Αμερικανικής Στρατηγικής στην Εξώσφαιρα</p>
+                        <p>Strategic analysis of deterrence and the reconfiguration of American strategy in outer space.</p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">ASSOCIATION FOR INTERNATIONAL & EUROPEAN AFFAIRS · ΟΔΕΘ · JUN 1, 2026</span>
+                        <h3>Η αστροπολιτική της Σελήνης</h3>
+                        <p>Οι Συμφωνίες Artemis, το πρόγραμμα ILRS και η ριζική αναδιάταξη της παγκόσμιας ισχύος</p>
+                        <p>Analysis of lunar governance, Artemis agreements, the ILRS program, and the redistribution of global power.</p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">THESIS ABSTRACT</span>
+                        <h3>Biosignatures in Mimic Soils and Lunar Dust</h3>
+                        <p>Investigation of Biosignatures in Mimic Soils and Lunar Dust after exposure to High-Energy Radiation.</p>
+                    </article>
                 </div>
             </div>
 
@@ -1100,10 +1244,17 @@
                 <button class="back-btn" onclick="resetSub('dossier')"><i class="fas fa-arrow-left"></i> Return to Dossier</button>
                 <h2>Case Studies</h2>
                 <div class="grid">
-                     <div class="card show">
-                        <h3>Hellenic Rover Construction</h3>
-                        <p>Detailed breakdown of the geological sampling arm mechanics and scientific logic used in the ERC competition.</p>
-                    </div>
+                    <article class="card show">
+                        <span class="card-meta">JAN 2024 - SEP 2025</span>
+                        <h3>Investigation of Biosignatures in Extraterrestrial Regolith Mimics</h3>
+                        <p>This scholarly inquiry investigated the survival of organic biosignatures under the extreme conditions of Lunar and Martian surfaces, including the effects of UV, X-rays, and lasers on organic markers in mimic soils and lunar dust.</p>
+                        <p><strong>Contributors:</strong> Elias (Ηλίας)</p>
+                    </article>
+                    <article class="card show">
+                        <span class="card-meta">MAR 2022 - DEC 2024 · ASSOCIATED WITH BEYOND ORBIT</span>
+                        <h3>Hellenic Planetary Rover Initiative · European Rover Challenge</h3>
+                        <p>The team's scientific inquiry and instrumentation approach secured 1st Prize in Science at the European Rover Challenge, demonstrating innovation and the ability to solve high-stakes planetary exploration challenges.</p>
+                    </article>
                 </div>
             </div>
         </section>
