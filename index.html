@@ -213,12 +213,12 @@
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
         .hero-shell {
-            width: min(1120px, 100%);
+            width: min(980px, 100%);
             min-height: calc(100vh - 80px);
             display: grid;
-            grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
+            grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.65fr);
             align-items: center;
-            gap: 48px;
+            gap: 56px;
         }
         .hero-kicker {
             display: flex;
@@ -238,8 +238,8 @@
             background: var(--accent);
         }
         .hero-name {
-            max-width: 800px;
-            font-size: clamp(3.7rem, 7vw, 7.2rem) !important;
+            max-width: 700px;
+            font-size: clamp(3.4rem, 6vw, 6rem) !important;
             letter-spacing: -0.055em;
             line-height: 0.88;
             text-wrap: balance;
@@ -284,6 +284,8 @@
         }
         .hero-panel {
             position: relative;
+            max-width: 300px;
+            justify-self: end;
             border: 1px solid var(--glass-border);
             border-radius: 18px;
             background: rgba(5,5,8,0.64);
@@ -333,8 +335,8 @@
             grid-template-columns: repeat(2, 1fr);
         }
         .hero-metric {
-            min-height: 126px;
-            padding: 22px 20px;
+            min-height: 104px;
+            padding: 16px;
             border-right: 1px solid var(--glass-border);
             border-bottom: 1px solid var(--glass-border);
         }
@@ -383,6 +385,7 @@
             background: radial-gradient(circle at center, #111 0%, #000 100%); 
             z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 30px;
             transition: opacity 1.2s ease, transform 1.2s ease; overflow: hidden;
+            gap: 18px;
         }
         #preloader::before {
             content: "";
@@ -429,13 +432,13 @@
 
         .preloader-graphics {
             display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 80px;
-            width: 100%; max-width: 900px;
+            width: 100%; max-width: 720px;
             position: relative;
             z-index: 2;
         }
 
         /* SVG Record */
-        .voyager-svg { width: 280px; height: 280px; filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.4)); }
+        .voyager-svg { width: 220px; height: 220px; filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.32)); }
         .v-line, .v-circle { fill: none; stroke: #d4af37; stroke-width: 2; stroke-dasharray: 1000; stroke-dashoffset: 1000; }
         .v-pulse-map { animation: drawSVG 2.5s ease-out forwards; animation-delay: 0.5s; }
         .v-hydro { animation: drawSVG 1.5s ease-out forwards; animation-delay: 1.5s; }
@@ -448,12 +451,13 @@
         /* Pixel Canvas */
         #areciboCanvas {
             image-rendering: pixelated; 
-            height: 280px; width: auto;
+            height: 220px; width: auto;
             border: 2px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 0 30px rgba(0, 212, 255, 0.2);
             background: #000;
         }
         .intro-orbit {
+            display: none;
             position: absolute;
             width: 380px;
             height: 380px;
@@ -596,11 +600,11 @@
                 min-height: calc(100dvh - 128px);
                 grid-template-columns: 1fr;
                 align-content: center;
-                gap: 24px;
+                gap: 18px;
             }
             .hero-name { font-size: clamp(3rem, 16vw, 4.5rem) !important; }
-            .hero-panel { max-height: 260px; }
-            .hero-metric { min-height: 92px; padding: 16px; }
+            .hero-panel { max-height: 220px; max-width: 100%; justify-self: stretch; }
+            .hero-metric { min-height: 78px; padding: 12px 16px; }
             .hero-metric strong { font-size: 1.25rem; }
             .hero-actions { margin-top: 22px; }
             .section-heading { align-items: flex-start; }
@@ -613,12 +617,11 @@
             .aristocrat-card { margin: 20px auto; padding: 40px 20px; }
             .ticker-wrap { overflow: hidden; }
             
-            .preloader-graphics { flex-direction: column; gap: 30px; }
-            .voyager-svg { width: 180px; height: 180px; }
-            #areciboCanvas { height: 180px; }
-            .decoder-box { font-size: 0.8rem; width: 300px; }
-            .intro-orbit { width: 270px; height: 270px; }
-            .intro-craft { font-size: 1.8rem; }
+            .preloader-graphics { flex-direction: row; gap: 12px; max-width: 360px; }
+            .voyager-svg { width: 150px; height: 150px; }
+            #areciboCanvas { height: 150px; }
+            .decoder-box { font-size: 0.72rem; width: 320px; line-height: 1.7; }
+            .intro-progress { width: min(320px, calc(100vw - 40px)); }
             .cursor-dot, .cursor-outline { display: none; }
         }
 
